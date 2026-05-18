@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import app from "../../app";
-import { pool } from "../../db";
+import { pool } from "../../db/db";
 import { userController } from "./users.controller";
 
 const router = Router();
