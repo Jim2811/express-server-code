@@ -1,5 +1,5 @@
 import { Pool } from "pg"
-import config from "../config"
+import config from "../config/config"
 export const pool = new Pool({
   connectionString: config.connectionString
 })
@@ -12,6 +12,7 @@ export const initDB = async () => {
         name VARCHAR(35),
         email VARCHAR(35) UNIQUE NOT NULL,
         password TEXT NOT NULL,
+        role VARCHAR(10) DEFAULT 'user',
         isActive BOOLEAN DEFAULT true,
         age INT,
         createdAT TIMESTAMP DEFAULT NOW(),

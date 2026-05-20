@@ -1,5 +1,6 @@
 import type { Request, Response } from "express"
 import { userService } from "./users.service"
+import sendResponse from "../../utility/sendResponse"
 
 const createUser = async (req: Request, res: Response) => {
   try {
@@ -8,30 +9,41 @@ const createUser = async (req: Request, res: Response) => {
       message: "Created successfully",
       data: result.rows[0]
     })
+    sendResponse(res, {
+            statusCode:201,
+            success: true,
+            message: "created successfully",
+            data: result.rows[0]
+        })
   } catch (error: any) {
     console.log(error.message)
-    res.status(500).json({
-      message: error.message,
-      error: error
-    })
+    sendResponse(res, {
+            statusCode:500,
+            success: true,
+            message: error.message,
+            error: error
+        })
   }
 }
 
 const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.getAllUsersFromDB()
-    res.status(200).json({
-      success: true,
-      message: "found all users successfully",
-      data: result.rows
-    })
+    sendResponse(res, {
+            statusCode:200,
+            success: true,
+            message: "Found All Users successfully",
+            data: result.rows
+        })
   }
   catch (error: any) {
     console.log(error.message)
-    res.status(500).json({
-      success: false,
-      message: error.message
-    })
+    sendResponse(res, {
+            statusCode:500,
+            success: true,
+            message: error.message,
+            error: error
+        })
   }
 }
 
@@ -45,11 +57,12 @@ const getSingleUser = async (req: Request, res: Response) => {
         message: "User NOT found"
       })
     }
-    res.status(200).json({
-      success: true,
-      message: "User found",
-      data: result.rows[0]
-    })
+    sendResponse(res, {
+            statusCode:200,
+            success: true,
+            message: "User Found",
+            data: result.rows[0]
+        })
   }
   catch (error: any) {
     console.log(error.message)

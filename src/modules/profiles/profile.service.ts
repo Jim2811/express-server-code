@@ -1,5 +1,5 @@
 import { error } from "node:console"
-import { pool } from "../../db/db"
+import { pool } from "../../db"
 
 const createProfileIntoDB = async (payload: any) =>{
     const {user_id, bio ,address, gender,phone} = payload
